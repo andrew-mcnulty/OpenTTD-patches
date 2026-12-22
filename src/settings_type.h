@@ -840,6 +840,7 @@ struct VehicleSettings {
 	AccelerationModel      roadveh_acceleration_model;            ///< realistic acceleration for road vehicles
 	uint8_t                train_slope_steepness;                 ///< Steepness of hills for trains when using realistic acceleration
 	uint8_t                roadveh_slope_steepness;               ///< Steepness of hills for road vehicles when using realistic acceleration
+	bool                   accurate_diagonal_speed;               ///< use an accurate (sqrt(2)) movement cost for diagonal movement
 	bool                   wagon_speed_limits;                    ///< enable wagon speed limits
 	bool                   train_speed_adaptation;                ///< Faster trains slow down when behind slower trains
 	bool                   slow_road_vehicles_in_curves;          ///< Road vehicles slow down in curves.
@@ -940,6 +941,9 @@ struct EconomySettings {
 	uint16_t random_road_reconstruction;     ///< chance out of 1000 per tile loop for towns to start random road re-construction
 	bool     disable_inflation_newgrf_flag;  ///< Disable NewGRF inflation flag
 	CargoPaymentAlgorithm payment_algorithm; ///< Cargo payment algorithm
+	bool     euclidean_cargo_payment;        ///< Use the Euclidean instead of the Manhattan distance for cargo payments
+	uint8_t  euclidean_cargo_payment_scale;  ///< Scale the Euclidean distance used for cargo payments by this percentage
+	bool     euclidean_subsidy_cargodist;    ///< Use the Euclidean distance for the subsidy distance limit and cargo distribution
 	uint8_t industry_event_rate;             ///< Rate of industry events
 };
 

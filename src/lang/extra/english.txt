@@ -578,6 +578,9 @@ STR_CONFIG_SETTING_SHARING_ORDERS_TO_OTHERS                     :Can't change th
 STR_CONFIG_SETTING_TRAIN_SPEED_ADAPTATION                       :Enable train speed adaptation: {STRING2}
 STR_CONFIG_SETTING_TRAIN_SPEED_ADAPTATION_HELPTEXT              :When enabled, faster trains adjust their speed when passing signals to attempt to match slower trains in front.{}This may not be appropriate for some signalling styles or layouts, and can be disabled and re-enabled on a per-train basis using signal routing restrictions.
 
+STR_CONFIG_SETTING_ACCURATE_DIAGONAL_SPEED                      :Accurate vehicle speed on diagonals: {STRING2}
+STR_CONFIG_SETTING_ACCURATE_DIAGONAL_SPEED_HELPTEXT             :When enabled, vehicles of all types cover the same distance per day when moving diagonally to the map grid as when moving along a map axis. When disabled, vehicles moving diagonally are about 6% faster than their displayed speed.
+
 STR_CONFIG_SETTING_SLOW_ROAD_VEHICLES_IN_CURVES                 :Road vehicles slow down in curves: {STRING2}
 STR_CONFIG_SETTING_SLOW_ROAD_VEHICLES_IN_CURVES_HELPTEXT        :When enabled, road vehicles slow down in curves. (Only with realistic acceleration)
 
@@ -702,6 +705,13 @@ STR_CONFIG_SETTING_CARGO_PAYMENT_ALGORITHM                      :Cargo payment a
 STR_CONFIG_SETTING_CARGO_PAYMENT_ALGORITHM_HELPTEXT             :The algorithm to use to calculate how much money to pay for delivering cargo to its destination.
 STR_CONFIG_SETTING_CARGO_PAYMENT_ALGORITHM_TRADITIONAL          :Traditional
 STR_CONFIG_SETTING_CARGO_PAYMENT_ALGORITHM_MODERN               :Modern
+
+STR_CONFIG_SETTING_EUCLIDEAN_CARGO_PAYMENT                      :Pay for cargo by straight-line distance: {STRING2}
+STR_CONFIG_SETTING_EUCLIDEAN_CARGO_PAYMENT_HELPTEXT             :When enabled, cargo payments use the straight-line (Euclidean) distance between the source and destination stations. When disabled, the sum of the distances along the X and Y map axes (Manhattan distance) is used, which pays up to 41% more for stations which are diagonal to each other on the map grid.{}{}The overall level of payments can be adjusted using the straight-line payment scale setting.
+STR_CONFIG_SETTING_EUCLIDEAN_CARGO_PAYMENT_SCALE                :Straight-line payment scale: {STRING2}
+STR_CONFIG_SETTING_EUCLIDEAN_CARGO_PAYMENT_SCALE_HELPTEXT       :Scale the straight-line distance used for cargo payments by this percentage.{}{}100% pays the same as normal for routes along a map axis, and less for all other routes. 127% pays about the same as normal when averaged over all directions. 141% pays the same as normal for exactly diagonal routes, and more for all other routes.
+STR_CONFIG_SETTING_EUCLIDEAN_SUBSIDY_CARGODIST                  :Use straight-line distance for subsidies and cargo distribution: {STRING2}
+STR_CONFIG_SETTING_EUCLIDEAN_SUBSIDY_CARGODIST_HELPTEXT         :When enabled, the maximum distance of new subsidies and the effect of distance on cargo distribution use the straight-line (Euclidean) distance. When disabled, places which are diagonal to each other on the map grid are treated as being further apart than they actually are.{}{}Cargo distribution changes take effect gradually, as each link graph is next recalculated.
 
 STR_CONFIG_SETTING_DISTRIBUTION_PER_CARGO                       :Distribution mode override for this cargo: {STRING2}
 STR_CONFIG_SETTING_DISTRIBUTION_PER_CARGO_PARAM                 :Distribution mode override for {STRING}: {STRING2}

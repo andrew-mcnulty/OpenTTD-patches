@@ -147,6 +147,7 @@ protected:
 	NodeAnnotationVector nodes;       ///< Extra node data necessary for link graph calculation.
 	EdgeAnnotationVector edges;       ///< Edge data necessary for link graph calculation.
 	uint8_t day_length_factor;        ///< Day length factor for this job
+	bool euclidean_distance;          ///< Whether to use Euclidean distances, copy of economy.euclidean_subsidy_cargodist at spawn time.
 	std::atomic<bool> job_completed;  ///< Is the job still running. This is accessed by multiple threads and reads may be stale.
 	std::atomic<bool> job_aborted;    ///< Has the job been aborted. This is accessed by multiple threads and reads may be stale.
 
@@ -269,7 +270,7 @@ public:
 	 * @param index Index into the LinkGraphJob pool.
 	 */
 	LinkGraphJob(LinkGraphJobID index) : PoolItemBase(index), link_graph(LinkGraphID::Invalid()), settings(_settings_game.linkgraph),
-			join_tick(0), start_tick(0), day_length_factor(1), job_completed(false), job_aborted(false) {}
+			join_tick(0), start_tick(0), day_length_factor(1), euclidean_distance(false), job_completed(false), job_aborted(false) {}
 
 	LinkGraphJob(LinkGraphJobID index, const LinkGraph &orig, uint duration_multiplier);
 	~LinkGraphJob();
@@ -323,6 +324,8 @@ public:
 	 * @return Day length factor.
 	 */
 	inline uint8_t DayLengthFactor() const { return this->day_length_factor; }
+
+	uint GetTileDistance(TileIndex t0, TileIndex t1) const;
 
 	/**
 	 * Set the tick when the job should be joined.

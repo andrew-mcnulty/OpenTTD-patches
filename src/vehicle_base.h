@@ -25,6 +25,7 @@
 #include "base_consist.h"
 #include "newgrf_cache_check.h"
 #include "landscape.h"
+#include "settings_type.h"
 #include "newgrf_type.h"
 #include "network/network.h"
 #include "core/alignment.hpp"
@@ -490,7 +491,8 @@ public:
 	 */
 	inline uint GetOldAdvanceSpeed(uint speed)
 	{
-		return (to_underlying(this->direction) & 1) ? speed : speed * 3 / 4;
+		if (to_underlying(this->direction) & 1) return speed;
+		return _settings_game.vehicle.accurate_diagonal_speed ? speed * 12 / 17 : speed * 3 / 4;
 	}
 
 	/**
@@ -507,7 +509,8 @@ public:
 	 */
 	static inline uint GetAdvanceSpeed(uint speed)
 	{
-		return speed * 3 / 4;
+		/* 45 / 64 == (3 / 4) * (180 / 192), such that the speed along the X and Y axes is the same in both modes. */
+		return _settings_game.vehicle.accurate_diagonal_speed ? speed * 45 / 64 : speed * 3 / 4;
 	}
 
 	/**
@@ -515,10 +518,15 @@ public:
 	 *
 	 * Together with #GetAdvanceSpeed() this function is a replacement for #GetOldAdvanceSpeed().
 	 *
+	 * By default a diagonal step costs 4/3 of a step along the X or Y axis.
+	 * With the accurate diagonal speed setting this is 17/12 (1.4167), which is a close approximation of sqrt(2).
+	 * The distances must not exceed 256, as the leftover progress has to fit in the 8 bits of #progress.
+	 *
 	 * @return distance to drive for a movement step on the map.
 	 */
 	inline uint GetAdvanceDistance()
 	{
+		if (_settings_game.vehicle.accurate_diagonal_speed) return (to_underlying(this->direction) & 1) ? 180 : 255;
 		return (to_underlying(this->direction) & 1) ? 192 : 256;
 	}
 

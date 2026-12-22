@@ -318,7 +318,7 @@ void DemandCalculator::CalcDemand(LinkGraphJob &job, const std::vector<bool> &re
 
 			int32_t scaled_distance = this->base_distance;
 			if (this->mod_dist > 0) {
-				const int32_t distance = DistanceMaxPlusManhattan(job[from_id].XY(), job[to_id].XY());
+				const int32_t distance = job.GetTileDistance(job[from_id].XY(), job[to_id].XY());
 				/* Scale distance around base_distance by (mod_dist * (100 / 1024)).
 				 * mod_dist may be > 1024, so clamp result to be non-negative */
 				scaled_distance = std::max(0, this->base_distance + (((distance - this->base_distance) * this->mod_dist) / 1024));
@@ -399,7 +399,7 @@ void DemandCalculator::CalcMinimisedDistanceDemand(LinkGraphJob &job, const std:
 	for (NodeID from_id : supplies) {
 		for (NodeID to_id : demands) {
 			if (from_id != to_id) {
-				candidates.push_back({ from_id, to_id, DistanceMaxPlusManhattan(job[from_id].XY(), job[to_id].XY()) });
+				candidates.push_back({ from_id, to_id, job.GetTileDistance(job[from_id].XY(), job[to_id].XY()) });
 			}
 		}
 	}
@@ -419,7 +419,7 @@ void DemandCalculator::CalcMinimisedDistanceDemand(LinkGraphJob &job, const std:
  * @param job Job to calculate the demands for.
  */
 DemandCalculator::DemandCalculator(LinkGraphJob &job) :
-	base_distance(IntSqrt(DistanceMaxPlusManhattan(TileXY(0,0), TileXY(Map::MaxX(), Map::MaxY()))))
+	base_distance(IntSqrt(job.GetTileDistance(TileXY(0,0), TileXY(Map::MaxX(), Map::MaxY()))))
 {
 	const LinkGraphSettings &settings = job.Settings();
 	CargoType cargo = job.Cargo();

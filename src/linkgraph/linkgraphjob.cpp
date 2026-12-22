@@ -8,6 +8,7 @@
 /** @file linkgraphjob.cpp Definition of link graph job classes used for cargo distribution. */
 
 #include "../stdafx.h"
+#include "../core/math_func.hpp"
 #include "../core/pool_func.hpp"
 #include "../window_func.h"
 #include "linkgraphjob.h"
@@ -48,9 +49,25 @@ LinkGraphJob::LinkGraphJob(LinkGraphJobID index, const LinkGraph &orig, uint dur
 		join_tick(GetLinkGraphJobJoinTick(duration_multiplier)),
 		start_tick(_scaled_tick_counter),
 		day_length_factor(::DayLengthFactor()),
+		euclidean_distance(_settings_game.economy.euclidean_subsidy_cargodist),
 		job_completed(false),
 		job_aborted(false)
 {
+}
+
+/**
+ * Get the effective distance between two tiles, for the purposes of cargo distribution.
+ * This is twice the distance in tiles for tiles which are on the same X or Y axis.
+ * This may be called from the link graph job thread, so must not use _settings_game.
+ * @param t0 First tile.
+ * @param t1 Second tile.
+ * @return Effective distance.
+ */
+uint LinkGraphJob::GetTileDistance(TileIndex t0, TileIndex t1) const
+{
+	/* Scale by 2 (4 when squared) to use the same scale along the X and Y axes as DistanceMaxPlusManhattan. */
+	if (this->euclidean_distance) return static_cast<uint>(IntSqrt64(DistanceSquare64(t0, t1) * 4));
+	return DistanceMaxPlusManhattan(t0, t1);
 }
 
 /**
@@ -235,7 +252,7 @@ void LinkGraphJob::Init()
 		LinkGraph::ConstEdge edge(it.second);
 
 		auto calculate_distance = [&]() {
-			return DistanceMaxPlusManhattan((*this)[it.first.first].XY(), (*this)[it.first.second].XY()) + 1;
+			return this->GetTileDistance((*this)[it.first.first].XY(), (*this)[it.first.second].XY()) + 1;
 		};
 
 		uint distance_anno;

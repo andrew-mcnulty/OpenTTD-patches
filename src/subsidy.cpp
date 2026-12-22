@@ -150,6 +150,20 @@ static bool CheckSubsidyDuplicate(CargoType cargo, Source src, Source dst)
 }
 
 /**
+ * Checks if two tiles are inside the subsidy distance limit.
+ * @param tile_src Source tile.
+ * @param tile_dst Destination tile.
+ * @return True if they are inside the distance limit.
+ */
+static bool CheckSubsidyTileDistance(TileIndex tile_src, TileIndex tile_dst)
+{
+	if (_settings_game.economy.euclidean_subsidy_cargodist) {
+		return DistanceSquare64(tile_src, tile_dst) <= static_cast<uint64_t>(SUBSIDY_MAX_DISTANCE) * SUBSIDY_MAX_DISTANCE;
+	}
+	return DistanceManhattan(tile_src, tile_dst) <= SUBSIDY_MAX_DISTANCE;
+}
+
+/**
  * Checks if the source and destination of a subsidy are inside the distance limit.
  * @param src Source of cargo.
  * @param dst Destination of cargo.
@@ -160,7 +174,7 @@ static bool CheckSubsidyDistance(Source src, Source dst)
 	TileIndex tile_src = (src.type == SourceType::Town) ? Town::Get(src.ToTownID())->xy : Industry::Get(src.ToIndustryID())->location.tile;
 	TileIndex tile_dst = (dst.type == SourceType::Town) ? Town::Get(dst.ToTownID())->xy : Industry::Get(dst.ToIndustryID())->location.tile;
 
-	return (DistanceManhattan(tile_src, tile_dst) <= SUBSIDY_MAX_DISTANCE);
+	return CheckSubsidyTileDistance(tile_src, tile_dst);
 }
 
 /**
@@ -260,7 +274,7 @@ bool FindSubsidyPassengerRoute()
 		return false;
 	}
 
-	if (DistanceManhattan(src->xy, dst->xy) > SUBSIDY_MAX_DISTANCE) return false;
+	if (!CheckSubsidyTileDistance(src->xy, dst->xy)) return false;
 	if (CheckSubsidyDuplicate(cargo_type, Source::Make<SourceType::Town>(src->index), Source::Make<SourceType::Town>(dst->index))) return false;
 
 	CreateSubsidy(cargo_type, Source::Make<SourceType::Town>(src->index), Source::Make<SourceType::Town>(dst->index));

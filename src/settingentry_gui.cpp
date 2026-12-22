@@ -964,6 +964,9 @@ SettingsContainer &GetSettingsTree()
 			accounting->Add(new SettingEntry("difficulty.construction_cost"));
 			accounting->Add(new SettingEntry("economy.cargo_aging_rate"));
 			accounting->Add(new SettingEntry("economy.payment_algorithm"));
+			accounting->Add(new SettingEntry("economy.euclidean_cargo_payment"));
+			accounting->Add(new ConditionallyHiddenSettingEntry("economy.euclidean_cargo_payment_scale", []() -> bool { return !GetGameSettings().economy.euclidean_cargo_payment; }));
+			accounting->Add(new SettingEntry("economy.euclidean_subsidy_cargodist"));
 		}
 
 		SettingsPage *vehicles = main->Add(new SettingsPage(STR_CONFIG_SETTING_VEHICLES));
@@ -977,6 +980,7 @@ SettingsContainer &GetSettingsTree()
 				physics->Add(new ConditionallyHiddenSettingEntry("vehicle.train_acc_braking_percent", []() -> bool { return GetGameSettings().vehicle.train_braking_model != TBM_REALISTIC; }));
 				physics->Add(new ConditionallyHiddenSettingEntry("vehicle.track_edit_ignores_realistic_braking", []() -> bool { return GetGameSettings().vehicle.train_braking_model != TBM_REALISTIC; }));
 				physics->Add(new SettingEntry("vehicle.train_slope_steepness"));
+				physics->Add(new SettingEntry("vehicle.accurate_diagonal_speed"));
 				physics->Add(new SettingEntry("vehicle.wagon_speed_limits"));
 				physics->Add(new SettingEntry("vehicle.train_speed_adaptation"));
 				physics->Add(new SettingEntry("vehicle.freight_trains"));
